@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Evaluate AI prompts and improve your prompt engineering skills."
+    >
+
+    <title>AI Prompt Quality Checker</title>
+
+    <!-- External stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- External JavaScript -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <main class="app-container">
+
+        <!-- Page heading -->
+        <header class="page-header">
+
+            <div class="logo" aria-hidden="true">AI</div>
+
+            <h1>AI Prompt Quality Checker</h1>
+
+            <p>
+                Evaluate your AI prompts and improve your
+                prompt engineering skills.
+            </p>
+
+        </header>
+
+        <!-- Main application layout -->
+        <section class="main-layout">
+
+            <!-- LEFT: Prompt input -->
+            <section class="card input-card">
+
+                <div class="section-heading">
+
+                    <div class="section-icon" aria-hidden="true">
+                        ✍
+                    </div>
+
+                    <div>
+                        <h2>Enter Your Prompt</h2>
+                        <p>Write or paste your AI prompt below.</p>
+                    </div>
+
+                </div>
+
+                <label for="promptInput" class="input-label">
+                    Your AI Prompt
+                </label>
+
+                <textarea
+                    id="promptInput"
+                    rows="12"
+                    maxlength="10000"
+                    placeholder="Example: Act as a professional teacher..."
+                    spellcheck="true"
+                ></textarea>
+
+                <div class="input-footer">
+                    <span id="characterCount">0 / 10,000 characters</span>
+                    <span>Maximum 10,000 characters</span>
+                </div>
+
+                <!-- Input validation message -->
+                <p
+                    id="errorMessage"
+                    class="error-message"
+                    role="alert"
+                    hidden
+                ></p>
+
+                <!-- Action buttons -->
+                <div class="button-group">
+
+                    <button
+                        type="button"
+                        id="checkButton"
+                        class="btn btn-primary"
+                    >
+                        ✓ Check Prompt
+                    </button>
+
+                    <button
+                        type="button"
+                        id="sampleButton"
+                        class="btn btn-secondary"
+                    >
+                        Load Sample Prompt
+                    </button>
+
+                    <button
+                        type="button"
+                        id="clearButton"
+                        class="btn btn-clear"
+                    >
+                        Clear
+                    </button>
+
+                </div>
+
+                <!-- Helpful tip -->
+                <div class="tip-box">
+
+                    <span class="tip-icon" aria-hidden="true">💡</span>
+
+                    <p>
+                        <strong>Tip:</strong>
+                        A good prompt includes a role, task, context,
+                        constraints, and output format.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- RIGHT: Analysis results -->
+            <section
+                class="card results-card"
+                aria-live="polite"
+                aria-atomic="false"
+            >
+
+                <div class="section-heading">
+
+                    <div class="section-icon" aria-hidden="true">
+                        📊
+                    </div>
+
+                    <div>
+                        <h2>Prompt Analysis</h2>
+                        <p>See how complete your prompt is.</p>
+                    </div>
+
+                </div>
+
+                <!-- Initial state -->
+                <div id="emptyState" class="empty-state">
+
+                    <div class="empty-icon" aria-hidden="true">
+                        📝
+                    </div>
+
+                    <h3>Ready to Analyze</h3>
+
+                    <p>
+                        Enter your prompt and click
+                        "Check Prompt" to see your results.
+                    </p>
+
+                </div>
+
+                <!-- Analysis results -->
+                <div id="resultsContent" hidden>
+
+                    <!-- Score and rating -->
+                    <div class="score-section">
+
+                        <div
+                            class="score-circle"
+                            id="scoreCircle"
+                        >
+                            <div class="score-content">
+
+                                <span id="scoreValue">0</span>
+
+                                <span class="score-total">/100</span>
+
+                            </div>
+                        </div>
+
+                        <div class="score-details">
+
+                            <h3 id="ratingText">Needs Improvement</h3>
+
+                            <p id="scoreDescription">
+                                Add more details to strengthen your prompt.
+                            </p>
+
+                            <span
+                                id="componentCount"
+                                class="score-count"
+                            >
+                                0 of 5 components detected
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Animated progress bar -->
+                    <div class="progress-section">
+
+                        <div class="progress-label">
+
+                            <span>Prompt Quality</span>
+
+                            <span id="progressPercentage">0%</span>
+
+                        </div>
+
+                        <div
+                            class="progress-track"
+                            id="progressTrack"
+                            role="progressbar"
+                            aria-label="Prompt quality score"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            aria-valuenow="0"
+                        >
+                            <div
+                                id="progressBar"
+                                class="progress-bar"
+                            ></div>
+                        </div>
+
+                    </div>
+
+                    <!-- Five component results -->
+                    <div class="component-section">
+
+                        <h3>Component Analysis</h3>
+
+                        <div
+                            id="componentList"
+                            class="component-list"
+                        ></div>
+
+                    </div>
+
+                    <!-- Improvement suggestions -->
+                    <div class="suggestion-section">
+
+                        <h3>Improvement Suggestions</h3>
+
+                        <div
+                            id="suggestionList"
+                            class="suggestion-list"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="page-footer">
+
+            <p>
+                Built with HTML, CSS &amp; JavaScript
+                <span aria-hidden="true">|</span>
+                Learn. Improve. Create Better Prompts.
+            </p>
+
+        </footer>
+
+    </main>
+
+</body>
+</html>
